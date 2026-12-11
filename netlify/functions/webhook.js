@@ -1,16 +1,22 @@
 const admin = require("firebase-admin");
 
-if (!admin.apps.length && process.env.FIREBASE_SERVICE_ACCOUNT) {
-  const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
-  admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount),
-  });
+let db = null;
+try {
+  if (!admin.apps.length && process.env.FIREBASE_SERVICE_ACCOUNT) {
+    const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+    admin.initializeApp({
+      credential: admin.credential.cert(serviceAccount),
+    });
+  }
+  if (admin.apps.length) {
+    db = admin.firestore();
+  }
+} catch (initErr) {
+  console.error("Firebase init warning:", initErr.message);
 }
 
-const db = admin.apps.length ? admin.firestore() : null;
-
 exports.handler = async (event) => {
-  const verifyToken = process.env.META_VERIFY_TOKEN || "tafaalo_verify_2026";
+  const verifyToken = (process.env.META_VERIFY_TOKEN || "tafaalo_verify_2026").trim();
 
   if (event.httpMethod === "GET") {
     const params = event.queryStringParameters || {};
