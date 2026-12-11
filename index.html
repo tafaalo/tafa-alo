@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاعلوا | أتمتة ردود فيسبوك وإنستغرام بالذكاء الاصطناعي</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Readex Pro', sans-serif; background-color: #f8fafc; }
+    .hidden-section { display: none; }
+  </style>
+</head>
+<body class="text-slate-800">
+
+  <!-- شريط التنقل العلوي -->
+  <nav class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="showSection('landing')">
+        <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-sm">ت</div>
+        <span class="font-bold text-xl text-slate-900">تفاعلوا <span class="text-indigo-600 text-sm font-semibold">Tafa'alo</span></span>
+      </div>
+      <div id="nav-guest" class="flex gap-3">
+        <button onclick="showSection('auth')" class="px-4 py-2 text-indigo-600 font-semibold hover:bg-indigo-50 rounded-lg">تسجيل الدخول</button>
+        <button onclick="showSection('auth')" class="px-5 py-2 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 shadow-sm">ابدأ 7 أيام مجاناً</button>
+      </div>
+      <div id="nav-user" class="hidden-section flex items-center gap-3">
+        <button id="admin-nav-btn" onclick="showSection('admin')" class="hidden-section px-3 py-1.5 bg-amber-100 text-amber-800 font-semibold rounded-lg text-sm">لوحة الإدارة</button>
+        <button onclick="showSection('dashboard')" class="px-4 py-2 text-slate-700 font-semibold hover:bg-slate-100 rounded-lg">لوحة التحكم</button>
+        <button onclick="logoutUser()" class="px-4 py-2 text-red-600 text-sm font-semibold hover:bg-red-50 rounded-lg">خروج</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 1. صفحة الهبوط والباقات -->
+  <section id="section-landing" class="py-12 px-4 max-w-6xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="bg-indigo-100 text-indigo-700 px-4 py-1.5 rounded-full text-sm font-semibold">منصة تفاعلوا لأتمتة المحادثات الذكية</span>
+      <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mt-6 leading-tight">حوّل تعليقات ورسائل صفحتك إلى مبيعات تلقائية بالذكاء الاصطناعي</h1>
+      <p class="text-slate-600 text-lg mt-4">بدون تعقيد الكلمات المفتاحية، وبدون قيود على عدد المتفاعلين. اربط صفحاتك على فيسبوك وإنستغرام في دقيقتين ودع <strong>تفاعلوا</strong> يرد على زبائنك 24/7.</p>
+      <div class="mt-8 flex justify-center gap-4">
+        <button onclick="showSection('auth')" class="px-8 py-4 bg-indigo-600 text-white font-bold rounded-xl shadow-lg hover:bg-indigo-700 text-lg">جرب تفاعلوا مجاناً لمدة 7 أيام</button>
+      </div>
+    </div>
+
+    <!-- قسم الباقات والأسعار -->
+    <div class="text-center mb-10">
+      <h2 class="text-3xl font-bold text-slate-900">باقات واضحة بدون حد للمتفاعلين</h2>
+      <div class="mt-4 inline-flex bg-slate-200 p-1 rounded-xl">
+        <button id="btn-monthly" onclick="toggleBilling('monthly')" class="px-5 py-2 rounded-lg bg-white font-bold text-indigo-600 shadow-sm">دفع شهري</button>
+        <button id="btn-yearly" onclick="toggleBilling('yearly')" class="px-5 py-2 rounded-lg font-semibold text-slate-600">دفع سنوي (شهرين مجاناً)</button>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- الباقة الأساسية -->
+      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <h3 class="text-xl font-bold text-slate-900">الباقة الأساسية (Basic)</h3>
+          <p class="text-slate-500 text-sm mt-1">مناسبة للمتاجر الناشئة والصفحات الواحدة</p>
+          <div class="my-6">
+            <span id="price-basic" class="text-4xl font-bold text-slate-900">10 دنانير</span>
+            <span id="period-basic" class="text-slate-500">/ شهرياً</span>
+          </div>
+          <ul class="space-y-3 text-slate-600 text-sm">
+            <li>✅ ربط قناة واحدة (فيسبوك أو إنستغرام)</li>
+            <li>✅ ردود تلقائية غير محدودة على أي تعليق</li>
+            <li>✅ رسالة ترحيب تلقائية في الخاص</li>
+            <li>✅ حماية ذكية ضد حظر الصفحات</li>
+            <li class="text-slate-400">❌ بدون مساعد الذكاء الاصطناعي (AI)</li>
+          </ul>
+        </div>
+        <button onclick="showSection('auth')" class="mt-8 w-full py-3 bg-slate-100 text-slate-800 font-bold rounded-xl hover:bg-slate-200">ابدأ التجربة المجانية</button>
+      </div>
+
+      <!-- الباقة الذكية -->
+      <div class="bg-white p-8 rounded-2xl border-2 border-indigo-600 shadow-xl relative flex flex-col justify-between">
+        <span class="absolute -top-3.5 right-6 bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full">الأكثر طلباً</span>
+        <div>
+          <h3 class="text-xl font-bold text-slate-900">الباقة الذكية (Pro AI)</h3>
+          <p class="text-slate-500 text-sm mt-1">ذكاء اصطناعي يفهم لهجة زبائنك ويرد عنك</p>
+          <div class="my-6">
+            <span id="price-pro" class="text-4xl font-bold text-indigo-600">18 ديناراً</span>
+            <span id="period-pro" class="text-slate-500">/ شهرياً</span>
+          </div>
+          <ul class="space-y-3 text-slate-600 text-sm">
+            <li>✅ ربط حتى <strong>قناتين</strong> (مثلاً فيسبوك + إنستغرام)</li>
+            <li>✅ <strong>المساعد الذكي (AI):</strong> يقرأ معلومات متجرك ويجيب على أي سؤال</li>
+            <li>✅ ردود تلقائية غير محدودة على التعليقات والرسائل</li>
+            <li>✅ عدد متفاعلين غير محدود شهرياً</li>
+          </ul>
+        </div>
+        <button onclick="showSection('auth')" class="mt-8 w-full py-3 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 shadow-md">اشترك وجرب 7 أيام مجاناً</button>
+      </div>
+
+      <!-- باقة الشركات -->
+      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <h3 class="text-xl font-bold text-slate-900">باقة الشركات (Agency)</h3>
+          <p class="text-slate-500 text-sm mt-1">لأصحاب عدة متاجر وشركات التسويق</p>
+          <div class="my-6">
+            <span id="price-agency" class="text-4xl font-bold text-slate-900">35 ديناراً</span>
+            <span id="period-agency" class="text-slate-500">/ شهرياً</span>
+          </div>
+          <ul class="space-y-3 text
